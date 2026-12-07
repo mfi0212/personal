@@ -1,0 +1,231 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Village Lifestyle Timetable</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+  padding: 15px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.item {
+  padding: 13px 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.time {
+  font-size: 13px;
+  color: #666;
+}
+
+.activity {
+  font-size: 16px;
+}
+
+.status {
+  font-size: 12px;
+  margin-top: 3px;
+  color: #777;
+}
+
+.item.active {
+  background: #f0f0f0;
+  border-left: 3px solid black;
+  padding-left: 12px;
+}
+
+.item.active .activity {
+  font-weight: bold;
+}
+
+.item.active .status {
+  color: black;
+  font-weight: bold;
+}
+
+.item.completed .activity {
+  color: #888;
+}
+
+.item.completed .status {
+  color: #888;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>My Village Lifestyle Timetable</h2>
+  <div class="subtitle">
+    Daily routine · <span id="currentTime"></span>
+  </div>
+
+  <div class="schedule" id="schedule">
+
+    <div class="item" data-start="06:30" data-end="08:00">
+      <div class="time">6:30 AM – 8:00 AM</div>
+      <div class="activity">Wake up, morning field walk and workout</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="08:00" data-end="09:00">
+      <div class="time">8:00 AM – 9:00 AM</div>
+      <div class="activity">Bath and breakfast</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="09:00" data-end="12:30">
+      <div class="time">9:00 AM – 12:30 PM</div>
+      <div class="activity">Business work or field work</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="12:30" data-end="13:30">
+      <div class="time">12:30 PM – 1:30 PM</div>
+      <div class="activity">Lunch and rest</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="13:30" data-end="15:00">
+      <div class="time">1:30 PM – 3:00 PM</div>
+      <div class="activity">Business work or field work</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="15:00" data-end="17:00">
+      <div class="time">3:00 PM – 5:00 PM</div>
+      <div class="activity">Field walk and enjoy nature</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="17:00" data-end="17:30">
+      <div class="time">5:00 PM – 5:30 PM</div>
+      <div class="activity">Check business work</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="17:30" data-end="18:30">
+      <div class="time">5:30 PM – 6:30 PM</div>
+      <div class="activity">Dinner / lunch and freshen up</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="18:30" data-end="21:45">
+      <div class="time">6:30 PM – 9:45 PM</div>
+      <div class="activity">Friends, entertainment and relaxation</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="21:45" data-end="22:00">
+      <div class="time">9:45 PM – 10:00 PM</div>
+      <div class="activity">Prepare for bed</div>
+      <div class="status"></div>
+    </div>
+
+    <div class="item" data-start="22:00" data-end="24:00">
+      <div class="time">10:00 PM onwards</div>
+      <div class="activity">Sleep</div>
+      <div class="status"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    Your daily routine · Automatically updated based on local time.
+  </footer>
+
+</div>
+
+<script>
+function updateSchedule() {
+  const now = new Date();
+
+  const currentMinutes =
+    now.getHours() * 60 + now.getMinutes();
+
+  document.getElementById("currentTime").textContent =
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+  const items = document.querySelectorAll(".item");
+
+  items.forEach(item => {
+    const [startHour, startMinute] =
+      item.dataset.start.split(":").map(Number);
+
+    const [endHour, endMinute] =
+      item.dataset.end.split(":").map(Number);
+
+    const start = startHour * 60 + startMinute;
+    const end = endHour * 60 + endMinute;
+
+    const status = item.querySelector(".status");
+
+    item.classList.remove("active", "completed");
+
+    if (currentMinutes >= start && currentMinutes < end) {
+      item.classList.add("active");
+      status.textContent = "● Current activity";
+    }
+    else if (currentMinutes >= end) {
+      item.classList.add("completed");
+      status.textContent = "Completed";
+    }
+    else {
+      status.textContent = "Upcoming";
+    }
+  });
+}
+
+updateSchedule();
+setInterval(updateSchedule, 1000);
+</script>
+
+</body>
+</html>
+```
